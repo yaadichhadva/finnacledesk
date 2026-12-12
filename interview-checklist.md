@@ -36,10 +36,10 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1. Module 1- When a user asks a question on the chat page, the server receives it and passes it to the handle() function in handler.py. This function calls Gemini through call_gemini() in gemini_client.py and returns the answer to the user. Keeping these parts separate makes the application easier to understand, test and fix.
-2.
+2. Module 2- Instead of allowing the AI to answer from its own knowledge, we make it search the company handbook first. The found rule function checks whether the rules mentioned by the AI were actually found during the search. Lets say, if the AI mentions FIN-099, which does not exist in the handbook, then  the system removes it from the sources which makes the answer more trustworthy.
 3.
 4. Module 1- The system tries to connect to Gemini a maximum of three times. It waits for one second after the first failure and two seconds after the second failure. If all three attempts fail, it displays a friendly error message instead of crashing.
 5. Module 1- The user's question and system instructions are sent to Gemini. We use fictional company data instead of real confidential information. The API keys are stored securely in the .env file and are not shared with the model or uploaded to GitHub.
-6.
+6. Module 2- The system compares the meaning of the users question with the information in the handbook and selects the most relevant rules. This helps it find the right information even when the user asks a question using different words. It also keeps a collection of the rule IDs found during the search, so it can quickly check whether the AI is referring to an actual rule without having to search the entire handbook again.
 7. Module 1- The cost of an answer depends on the number of input and output tokens used by Gemini. The application displays the actual token count and response time, including any retries.
 8. Module 1- I built the call_gemini() function in gemini_client.py with the help of Kiro. I worked through the requirements, planning, coding and testing stages to make sure the function worked correctly. The chat page and server were already provided, and I saved my contribution using Git and GitHub.
