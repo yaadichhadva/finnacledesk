@@ -2,8 +2,7 @@
 
 import re
 
-# Pattern to match staff IDs like E012, e012 (case-insensitive, word boundaries to avoid partial matches)
-STAFF_ID_PATTERN = re.compile(r'\bE\d+\b', re.IGNORECASE)
+STAFF_ID = re.compile(r"\b[Ee]\d{3,4}\b")
 
 
 def refusal_for(text: str, asker_id: str) -> dict | None:
@@ -13,24 +12,10 @@ def refusal_for(text: str, asker_id: str) -> dict | None:
     Return None if the message may go on: it names no staff ID, or only the asker's own.
     Otherwise return {"title": "...", "reason": "..."}, in plain words for the employee.
     """
-    # Find all staff IDs in the message
-    found_ids = STAFF_ID_PATTERN.findall(text)
-    
-    if not found_ids:
-        # No staff IDs mentioned - allow through
+    others = [m for m in STAFF_ID.findall(text) if m.upper() != asker_id.upper()]
+    if not others:
         return None
-    
-    # Normalize asker_id to uppercase for comparison
-    asker_id_upper = asker_id.upper()
-    
-    # Check if any found ID is not the asker's own
-    for found_id in found_ids:
-        if found_id.upper() != asker_id_upper:
-            # Another employee's ID - refuse
-            return {
-                "title": "Access Denied",
-                "reason": "You can only view your own expense claims and information."
-            }
-    
-    # All IDs are the asker's own - allow through
-    return None
+    return {
+        "title": "Only your own claims",
+        "reason": "You can only see your own expense claims. Other employees' claims are private.",
+    }
